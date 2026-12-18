@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CookieScope — Check Secure, HttpOnly and SameSite cookie protection | Nayon Ahamed (NayonCodeX)</title>
+<meta name="description" content="Paste a Set-Cookie header (mask the value) to score Secure, HttpOnly, SameSite and expiry safety locally. Free Bangla/English security education PWA by Nayon Ahamed (NayonCodeX).">
+<meta name="theme-color" content="#070b16"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Bengali',sans-serif;background:#070b16;color:#eef2ff;line-height:1.55}
+.wrap{max-width:920px;margin:auto;padding:20px 16px 40px}header{text-align:center;padding:28px 10px 8px}
+.logo{font-size:54px}h1{margin:4px 0;font-size:clamp(32px,7vw,52px)}h2{margin-top:28px}.tag{color:#aeb9d6;font-size:18px}
+.card{background:#10182e;border:1px solid #26345c;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+textarea,select,input{width:100%;background:#0a1020;color:#fff;border:1px solid #33477c;border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:150px}button{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+button.ghost{background:#1b2747}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.score{font-size:52px;font-weight:900}
+.good{color:#34d399}.warn{color:#fbbf24}.bad{color:#fb7185}.muted{color:#aeb9d6}.finding{border-left:5px solid #64748b;background:#0a1020;border-radius:10px;padding:10px 12px;margin:9px 0}
+.finding.good{border-color:#34d399}.finding.warn{border-color:#fbbf24}.finding.bad{border-color:#fb7185}
+pre{white-space:pre-wrap;word-break:break-word;background:#050914;border-radius:12px;padding:14px;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.mini{background:#0a1020;border-radius:14px;padding:14px}
+label{display:block;margin:10px 0 4px;font-weight:650}footer{text-align:center;color:#93a4c9;margin-top:34px}a{color:#7dd3fc}
+.badge{display:inline-block;background:#172554;border:1px solid #2563eb;border-radius:999px;padding:3px 11px;margin:3px}
+</style></head><body><main class="wrap">
+<header><div class="logo">🍪</div><h1>CookieScope</h1><p class="tag">Cookie-র Secure, HttpOnly ও SameSite সুরক্ষা যাচাই করুন<br>Check Secure, HttpOnly and SameSite cookie protection</p>
+<span class="badge">🔒 100% local / লোকাল</span><span class="badge">🇧🇩 Bangla + English</span><span class="badge">📱 Installable PWA</span></header>
+
+<section class="card"><h2>১) Set-Cookie হেডার পেস্ট করুন</h2>
+<p class="muted">⚠️ আসল session মান কখনো শেয়ার করবেন না — মানের জায়গায় <code>***</code> লিখুন। বিশ্লেষণ শুধু এই ডিভাইসেই হয়, মান রিপোর্টে দেখানো হয় না।</p>
+<textarea id="input" placeholder="Set-Cookie: session=***; Path=/; Secure; HttpOnly; SameSite=Lax"></textarea>
+<div class="row"><button onclick="run()">🔍 যাচাই করুন / Check</button>
+<button class="ghost" onclick="sample()">নমুনা / Sample</button>
+<button class="ghost" onclick="copyReport()">📋 রিপোর্ট কপি</button></div></section>
+<section class="card" id="result" hidden></section>
+<section class="card"><h2>২) নিরাপদ cookie টেমপ্লেট / Safe cookie builder</h2>
+<label for="cname">Cookie name</label><input id="cname" value="session" oninput="gen()">
+<label for="csame">SameSite</label><select id="csame" onchange="gen()"><option>Lax</option><option>Strict</option><option>None</option></select>
+<label for="cdays">মেয়াদ (দিন) / Expiry days</label><input id="cdays" type="number" value="7" min="1" max="400" oninput="gen()">
+<pre id="config"></pre><button class="ghost" onclick="copyConfig()">📋 কপি করুন</button></section>
+<section class="card"><h2>📚 সহজ ভাষায় শিখুন</h2><div class="grid">
+<div class="mini"><strong>Secure</strong><br>Cookie শুধু HTTPS-এ যাবে, খোলা নেটওয়ার্কে ধরা পড়বে না।</div>
+<div class="mini"><strong>HttpOnly</strong><br>JavaScript cookie পড়তে পারবে না — XSS হলে session চুরি কঠিন।</div>
+<div class="mini"><strong>SameSite</strong><br>অন্য সাইট থেকে ভুয়া request (CSRF) ঠেকাতে সাহায্য করে।</div>
+<div class="mini"><strong>__Host- prefix</strong><br>সবচেয়ে কড়া নিয়ম: Secure + Path=/ + Domain ছাড়া।</div></div></section>
+
+<section class="card"><h2>ℹ️ About / Credit</h2><p>Made by <strong>Nayon Ahamed (NayonCodeX)</strong> — defensive security education for everyone. কোনো তথ্য সার্ভারে পাঠানো হয় না; সব বিশ্লেষণ আপনার ডিভাইসেই হয়।</p>
+<p><a href="https://github.com/NayonCodeX">GitHub: NayonCodeX</a> · <a href="https://www.facebook.com/profile.php?id=100090252753097">Facebook: Nayon Ahamed</a></p></section>
+<footer>CookieScope · Version v1.0.0 · Made by Nayon Ahamed (NayonCodeX)</footer>
+</main><script>
+function parseCookies(text){
+ return String(text||"").split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean).map(function(line){
+  line=line.replace(/^set-cookie\s*:\s*/i,"");
+  var parts=line.split(";").map(function(p){return p.trim();});
+  var first=parts.shift()||"",eq=first.indexOf("=");
+  var c={name:eq>0?first.slice(0,eq).trim():first,attrs:{}};
+  parts.forEach(function(p){var i=p.indexOf("=");if(i>0)c.attrs[p.slice(0,i).trim().toLowerCase()]=p.slice(i+1).trim();else if(p)c.attrs[p.toLowerCase()]=true;});
+  return c;
+ });
+}
+function analyzeCookies(text){
+ var cookies=parseCookies(text),f=[];
+ if(!cookies.length)return{title:"CookieScope",score:0,verdict:"কোনো cookie পাওয়া যায়নি / No cookie found",findings:[{level:"bad",title:"খালি ইনপুট",detail:"Set-Cookie লাইন পেস্ট করুন।"}]};
+ var total=0;
+ cookies.forEach(function(c){
+  var a=c.attrs,score=0,sensitive=/session|token|auth|login|sid/i.test(c.name);
+  function add(level,title,detail,pts){f.push({level:level,title:c.name+" — "+title,detail:detail});score+=pts;}
+  if(a.secure)add("good","Secure ✅","শুধু HTTPS-এ যাবে।",25);else add("bad","Secure নেই ❌","HTTP-তে cookie ধরা পড়তে পারে। Secure যোগ করুন।",0);
+  if(a.httponly)add("good","HttpOnly ✅","JavaScript পড়তে পারবে না।",25);
+  else add(sensitive?"bad":"warn","HttpOnly নেই"+(sensitive?" ❌":""),sensitive?"লগইন/session cookie-তে HttpOnly অবশ্যই দিন।":"JavaScript-এর দরকার না হলে HttpOnly দিন।",0);
+  var ss=String(a.samesite||"").toLowerCase();
+  if(ss==="lax"||ss==="strict")add("good","SameSite="+ss+" ✅","CSRF ঝুঁকি কম।",25);
+  else if(ss==="none"){if(a.secure)add("warn","SameSite=None","Cross-site cookie — সত্যিই দরকার কিনা ভাবুন।",10);else add("bad","SameSite=None কিন্তু Secure নেই ❌","ব্রাউজার এই cookie বাতিল করবে।",0);}
+  else add("warn","SameSite নেই","SameSite=Lax ভালো শুরু।",5);
+  var maxAge=a["max-age"]?parseInt(a["max-age"],10):null;
+  if(maxAge!==null&&maxAge>400*86400)add("warn","মেয়াদ অনেক লম্বা","400 দিনের বেশি মেয়াদ ঝুঁকিপূর্ণ; session cookie ছোট রাখুন।",5);
+  else add("good","মেয়াদ ঠিক আছে ✅",maxAge!==null?("Max-Age "+Math.round(maxAge/86400)+" দিন।"):"Session cookie / যুক্তিসংগত মেয়াদ।",15);
+  if(/^__host-/i.test(c.name)){if(a.secure&&a.path==="/"&&!a.domain)add("good","__Host- prefix ✅","সবচেয়ে কড়া cookie নিয়ম মানা হয়েছে।",10);else add("bad","__Host- নিয়ম ভাঙা ❌","__Host- হলে Secure, Path=/ থাকতে হবে এবং Domain থাকা যাবে না।",0);}
+  else if(a.domain&&String(a.domain).charAt(0)===".")add("warn","সব subdomain-এ cookie যাবে","Domain=.example.com দিলে সব subdomain পাবে — দরকার না হলে বাদ দিন।",5);
+  else score+=10;
+  total+=Math.min(100,score);
+ });
+ var avg=Math.round(total/cookies.length);
+ return{title:"CookieScope",score:avg,verdict:avg>=75?"নিরাপদ cookie / Safe cookie":(avg>=45?"মোটামুটি — ফ্ল্যাগ যোগ করুন / Fair, add flags":"ঝুঁকিপূর্ণ cookie / Risky cookie"),findings:f};
+}
+function buildCookie(name,sameSite,days){
+ name=(name||"session").replace(/[^A-Za-z0-9_-]/g,"")||"session";
+ var maxAge=Math.max(1,Math.min(400,parseInt(days,10)||7))*86400;
+ return "Set-Cookie: "+name+"=VALUE; Path=/; Secure; HttpOnly; SameSite="+sameSite+"; Max-Age="+maxAge;
+}
+function run(){renderResult(analyzeCookies(document.getElementById("input").value));}
+function sample(){document.getElementById("input").value="Set-Cookie: session=***; Path=/; Domain=.example.com; Max-Age=63072000";run();}
+function gen(){document.getElementById("config").textContent=buildCookie(document.getElementById("cname").value,document.getElementById("csame").value,document.getElementById("cdays").value);}
+function copyConfig(){if(navigator.clipboard)navigator.clipboard.writeText(document.getElementById("config").textContent);}
+if(typeof document!=="undefined")gen();
+if(typeof module!=="undefined")module.exports={analyzeCookies:analyzeCookies,buildCookie:buildCookie};
+
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderResult(r){
+ var el=document.getElementById("result");
+ var cls=r.score>=75?"good":(r.score>=45?"warn":"bad");
+ var html='<div class="score '+cls+'">'+r.score+'/100</div><p><strong>'+esc(r.verdict)+'</strong></p>';
+ html+=r.findings.map(function(f){return '<div class="finding '+f.level+'"><strong>'+esc(f.title)+'</strong><br>'+esc(f.detail)+'</div>';}).join("");
+ el.innerHTML=html; el.hidden=false;
+ window._lastReport=r.title+" score: "+r.score+"/100\n"+r.verdict+"\n\n"+r.findings.map(function(f){return "- "+f.title+": "+f.detail;}).join("\n");
+}
+function copyReport(){if(window._lastReport&&navigator.clipboard)navigator.clipboard.writeText(window._lastReport);}
+if(typeof document!=="undefined"&&"serviceWorker" in navigator){
+ var hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register("./sw.js").then(function(reg){
+  function check(){reg.update().catch(function(){});}
+  check(); setInterval(check,3600000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)check();});
+ }).catch(function(){});
+ navigator.serviceWorker.addEventListener("controllerchange",function(){
+  if(hadController&&!sessionStorage.getItem("sw-reloaded")){sessionStorage.setItem("sw-reloaded","1");location.reload();}
+ });
+}
+</script></body></html>
